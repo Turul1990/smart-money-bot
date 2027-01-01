@@ -3,13 +3,13 @@
 <title>Táltos Aréna</title>
 <meta name="claude:search" content="Álló formátumú, interaktív élő verekedős játék TikTok LIVE-hoz. A nézők ajándékai ütéseket, rúgásokat, energiasugarat és végső csapást indítanak két eredeti táltos harcos között. Próbapanel szimulált ajándékokkal. Live stream gift battle, fighting game, overlay.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Passion+One:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Lilita+One&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color-scheme:dark;background:#08282e;color:#f6ead0;font:500 17px/1.45 "Alegreya Sans",system-ui,sans-serif}
 main{display:grid;grid-template-columns:auto minmax(0,420px);gap:40px;justify-content:center;align-items:center;min-height:100svh;padding:16px}
 canvas{display:block;height:calc(100svh - 32px);aspect-ratio:9/16;border-radius:14px;background:#0d454d}
-h1{font:700 44px/1 "Passion One",sans-serif;margin:0 0 6px}
+h1{font:400 44px/1 "Lilita One",sans-serif;margin:0 0 6px}
 p{margin:0 0 18px}
 fieldset{border:0;padding:0;margin:0 0 16px}legend,label{font-weight:700;padding:0;margin-bottom:6px;display:block}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -178,7 +178,7 @@ function step(dt){
 const st=(c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap=g.lineJoin='round'};
 const poly=(c,...p)=>{g.fillStyle=c;g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()};
 const disc=(c,x,y,r,ry=r)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,r,ry,0,0,TAU);g.fill()};
-function txt(s,x,y,z,c,o={}){g.font=`${o.w||700} ${z}px "${o.body?'Alegreya Sans':'Passion One'}",sans-serif`;g.textAlign=o.a||'center';g.textBaseline='alphabetic';if(o.max){const m=g.measureText(s).width;if(m>o.max)g.font=g.font.replace(/\d+px/,Math.floor(z*o.max/m)+'px')}
+function txt(s,x,y,z,c,o={}){g.font=`${o.w||(o.body?700:400)} ${z}px "${o.body?'Alegreya Sans':'Lilita One'}",sans-serif`;g.textAlign=o.a||'center';g.textBaseline='alphabetic';if(o.max){const m=g.measureText(s).width;if(m>o.max)g.font=g.font.replace(/\d+px/,Math.floor(z*o.max/m)+'px')}
  if(o.line!==0){st('#08282e',o.line||Math.max(4,z/5));g.strokeText(s,x,y)}g.fillStyle=c;g.fillText(s,x,y)}
 const bg=document.createElement('canvas');
 function paintBg(s){bg.width=W*s;bg.height=H*s;const m=g,b=bg.getContext('2d');b.scale(s,s);
@@ -293,7 +293,7 @@ if(['localhost','127.0.0.1'].includes(location.hostname)){
 
 const hot=window.claude?.hot;hot?.snapshot(()=>({hp:F.map(f=>f.hp),wins:F.map(f=>f.wins),round,mine,demo,name:$('viewer').value}));
 function start(d){if(d?.hp){F.forEach((f,i)=>{f.hp=f.show=d.hp[i];f.wins=d.wins[i]});round=d.round;choose(d.mine);setDemo(d.demo);$('viewer').value=d.name}
- for(const q of['700 40px "Passion One"','800 20px "Alegreya Sans"','700 20px "Alegreya Sans"'])document.fonts.load(q,'aőűŐŰ');
+ for(const q of['400 40px "Lilita One"','800 20px "Alegreya Sans"','700 20px "Alegreya Sans"'])document.fonts.load(q,'aőűŐŰ');
  size();let last=performance.now();const loop=n=>{let dt=Math.min(.25,(n-last)/1000);last=n;crowdStep(dt);while(dt>0){const h=Math.min(dt,1/60);step(h);dt-=h}draw();requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 window.arena={F,onEvent,setDemo};
 hot?.ready?hot.ready(start):start(hot?.data);
