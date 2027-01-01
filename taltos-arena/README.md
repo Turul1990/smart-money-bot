@@ -21,10 +21,10 @@ Az adáshoz való címet add hozzá böngészőforrásként (1080×1920) az OBS-
 
 | Ajándék értéke | Mozdulat |
 |---|---|
-| 1 érmétől | Ütés |
+| 1 érmétől | Vágás |
 | 5 érmétől | Rúgás |
-| 20 érmétől | Sorozat |
-| 99 érmétől | Dobsugár (két sugár találkozásakor párbaj) |
+| 20 érmétől | Kardtánc |
+| 99 érmétől | Pengesugár (két sugár találkozásakor párbaj) |
 | 500 érmétől | Ébredés (átmeneti másfélszeres sebzés) |
 | 1000 érmétől | Égszakadás |
 
