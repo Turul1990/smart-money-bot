@@ -3,13 +3,13 @@
 <title>Táltos Aréna</title>
 <meta name="claude:search" content="Álló formátumú, interaktív élő verekedős játék TikTok LIVE-hoz. A nézők ajándékai ütéseket, rúgásokat, energiasugarat és végső csapást indítanak két eredeti táltos harcos között. Próbapanel szimulált ajándékokkal. Live stream gift battle, fighting game, overlay.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Lilita+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Titan+One&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color-scheme:dark;background:#08282e;color:#f6ead0;font:500 17px/1.45 "Alegreya Sans",system-ui,sans-serif}
 main{display:grid;grid-template-columns:auto minmax(0,420px);gap:40px;justify-content:center;align-items:center;min-height:100svh;padding:16px}
 canvas{display:block;height:calc(100svh - 32px);aspect-ratio:9/16;border-radius:14px;background:#0d454d}
-h1{font:400 44px/1 "Lilita One",sans-serif;margin:0 0 6px}
+h1{font:400 44px/1 "Titan One",sans-serif;margin:0 0 6px}
 p{margin:0 0 18px}
 fieldset{border:0;padding:0;margin:0 0 16px}legend,label{font-weight:700;padding:0;margin-bottom:6px;display:block}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -178,7 +178,7 @@ function step(dt){
 const st=(c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap=g.lineJoin='round'};
 const poly=(c,...p)=>{g.fillStyle=c;g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()};
 const disc=(c,x,y,r,ry=r)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,r,ry,0,0,TAU);g.fill()};
-function txt(s,x,y,z,c,o={}){g.font=`${o.w||(o.body?700:400)} ${z}px "${o.body?'Alegreya Sans':'Lilita One'}",sans-serif`;g.textAlign=o.a||'center';g.textBaseline='alphabetic';if(o.max){const m=g.measureText(s).width;if(m>o.max)g.font=g.font.replace(/\d+px/,Math.floor(z*o.max/m)+'px')}
+function txt(s,x,y,z,c,o={}){g.font=`${o.w||(o.body?700:400)} ${z}px "${o.body?'Alegreya Sans':'Titan One'}",sans-serif`;g.textAlign=o.a||'center';g.textBaseline='alphabetic';if(o.max){const m=g.measureText(s).width;if(m>o.max)g.font=g.font.replace(/\d+px/,Math.floor(z*o.max/m)+'px')}
  if(o.line!==0){st('#08282e',o.line||Math.max(4,z/5));g.strokeText(s,x,y)}g.fillStyle=c;g.fillText(s,x,y)}
 const bg=document.createElement('canvas');
 function paintBg(s){bg.width=W*s;bg.height=H*s;const m=g,b=bg.getContext('2d');b.scale(s,s);
@@ -244,7 +244,7 @@ function beam(b){const k=TEAM[b.a.i];
  st(k.hot,3);for(let j=0;j<3;j++){const u=(T*3+j/3)%1;g.globalAlpha=1-u;g.beginPath();g.ellipse(x+(X-x)*u,y,7,b.w*(.7+u*.6),0,0,TAU);g.stroke()}g.globalAlpha=1}
 function hud(){
  const t=(f)=>{const k=TEAM[f.i],r=f.i,w=232,x=r?W-18-w:18,y=112,a=r?'right':'left',ex=r?x+w:x;
-  txt(k.name,ex,y-10,32,k.c,{a});g.fillStyle='#071d22';g.fillRect(x-4,y-4,w+8,30);g.fillStyle='#14515a';g.fillRect(x,y,w,22);
+  txt(k.name,ex,y-10,28,k.c,{a});g.fillStyle='#071d22';g.fillRect(x-4,y-4,w+8,30);g.fillStyle='#14515a';g.fillRect(x,y,w,22);
   const s=w*f.show/MAX_HP,h=w*f.hp/MAX_HP;g.fillStyle='#fff3dc';g.fillRect(r?x+w-s:x,y,s,22);g.fillStyle=k.deep;g.fillRect(r?x+w-h:x,y,h,22);g.fillStyle=k.c;g.fillRect(r?x+w-h:x,y,h,8);
   const au=w*.7*f.aura/300;g.fillStyle='#071d22';g.fillRect(r?x+w*.3-2:x-2,y+28,w*.7+4,11);g.fillStyle='#ffbe3d';g.fillRect(r?x+w-au:x,y+30,au,7);
   for(let j=0;j<Math.min(f.wins,5);j++)disc('#ffbe3d',r?x+8+j*17:x+w-8-j*17,y+35,6);
@@ -254,7 +254,7 @@ function hud(){
  if(banner){const b=banner,e=Math.min(1,b.t*8),o=Math.min(1,(b.l-b.t)*4);g.globalAlpha=o;txt(b.s,270+(1-e)*60,278,48,b.c,{max:500});txt(b.u,270,308,25,'#fff',{body:1,w:800,max:440});g.globalAlpha=1}
  if(big){g.fillStyle='rgba(7,29,34,.82)';g.fillRect(0,300,W,118);txt(big.s,270,360,58,big.c,{max:500});txt(big.u,270,396,24,'#fff',{body:1,w:700,line:0,max:490})}
  txt('Válassz oldalt chatben:  1 fagy,  2 tűz',270,678,24,'#f6ead0',{body:1,w:800,line:0});
- MOVES.forEach((m,i)=>{const x=18+(i%3)*171,y=696+(i/3|0)*64;g.fillStyle=i>3?'#e2452b':'#14515a';g.beginPath();g.roundRect(x,y,162,55,8);g.fill();txt(m.label,x+12,y+24,23,'#fff',{a:'left',line:0});
+ MOVES.forEach((m,i)=>{const x=18+(i%3)*171,y=696+(i/3|0)*64;g.fillStyle=i>3?'#e2452b':'#14515a';g.beginPath();g.roundRect(x,y,162,55,8);g.fill();txt(m.label,x+12,y+24,20,'#fff',{max:140,a:'left',line:0});
   disc('#ffbe3d',x+19,y+40,7);txt(`${m.min} érmétől`,x+32,y+46,18,'#f6ead0',{a:'left',body:1,line:0})});
  if(demo)txt('Próbamód, kitalált nézők',270,848,18,'#9cc4c4',{body:1,line:0})}
 function draw(){
@@ -293,7 +293,7 @@ if(['localhost','127.0.0.1'].includes(location.hostname)){
 
 const hot=window.claude?.hot;hot?.snapshot(()=>({hp:F.map(f=>f.hp),wins:F.map(f=>f.wins),round,mine,demo,name:$('viewer').value}));
 function start(d){if(d?.hp){F.forEach((f,i)=>{f.hp=f.show=d.hp[i];f.wins=d.wins[i]});round=d.round;choose(d.mine);setDemo(d.demo);$('viewer').value=d.name}
- for(const q of['400 40px "Lilita One"','800 20px "Alegreya Sans"','700 20px "Alegreya Sans"'])document.fonts.load(q,'aőűŐŰ');
+ for(const q of['400 40px "Titan One"','800 20px "Alegreya Sans"','700 20px "Alegreya Sans"'])document.fonts.load(q,'aőűŐŰ');
  size();let last=performance.now();const loop=n=>{let dt=Math.min(.25,(n-last)/1000);last=n;crowdStep(dt);while(dt>0){const h=Math.min(dt,1/60);step(h);dt-=h}draw();requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 window.arena={F,onEvent,setDemo};
 hot?.ready?hot.ready(start):start(hot?.data);
